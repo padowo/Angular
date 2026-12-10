@@ -1,0 +1,17 @@
+<div class="list-box">
+    <h3>Lista</h3>
+
+    <input #newItem type="text" placeholder="Wpisz tekst" (keyup.enter)="addItem(newItem.value); newItem.value = ''">
+    <button (click)="addItem(newItem.value); newItem.value = ''">Dodaj</button>
+
+    <ul>
+        @for (item of items; track $index) {
+        <li>
+            {{ item }}
+            <a href="#" (click)="removeItem($index); $event.preventDefault()">usuń</a>
+        </li>
+        } @empty {
+        <li class="empty">Lista jest pusta.</li>
+        }
+    </ul>
+</div>

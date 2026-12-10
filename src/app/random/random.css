@@ -1,0 +1,17 @@
+.random-box {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    max-width: 420px;
+}
+
+.low {
+    color: green;
+    font-weight: bold;
+}
+
+.high {
+    color: red;
+    font-weight: bold;
+}

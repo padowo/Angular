@@ -1,0 +1,15 @@
+<div class="random-box">
+    <h3>Losowanie liczby z zakresu 1 – {{ max() }}</h3>
+
+    <button (click)="generate()">Losuj</button>
+
+    @if (value !== null) {
+    <p>Wylosowana liczba: <strong>{{ value }}</strong></p>
+
+    @if (isLowerOrEqualHalf()) {
+    <p class="low">Liczba jest mniejsza lub równa połowie zakresu ({{ max() / 2 }}).</p>
+    } @else {
+    <p class="high">Liczba jest większa od połowy zakresu ({{ max() / 2 }}).</p>
+    }
+    }
+</div>

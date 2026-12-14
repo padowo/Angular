@@ -1,17 +1,34 @@
-.not-found {
-    border-left: 4px solid #c62828;
-    background: #fdecea;
-    padding: 16px 20px;
-    max-width: 600px;
+.header-row {
+    margin-bottom: 16px;
 }
 
-.not-found h2 {
+.error-card {
+    max-width: 600px;
+    border-left: 6px solid #c62828;
+}
+
+.error-card mat-card-title {
     color: #c62828;
-    margin-top: 0;
+}
+
+.error-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 32px 16px;
+}
+
+.error-icon {
+    font-size: 96px;
+    width: 96px;
+    height: 96px;
+    color: #c62828;
 }
 
 code {
-    background: #fff;
+    background: #f2f4f7;
     padding: 2px 6px;
     border-radius: 4px;
 }

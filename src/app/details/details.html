@@ -1,29 +1,69 @@
+<div class="header-row">
+    <h2>Dane meteorologiczne</h2>
+    <mat-button-toggle-group [value]="variant()" (change)="variant.set($event.value)">
+        <mat-button-toggle value="v1">Wersja 1</mat-button-toggle>
+        <mat-button-toggle value="v2">Wersja 2</mat-button-toggle>
+    </mat-button-toggle-group>
+</div>
+
 @if (location(); as loc) {
-<h2>Pogoda: {{ loc.city }}, {{ loc.country }}</h2>
+@if (variant() === 'v1') {
+<mat-card appearance="outlined" class="details-card">
+    <mat-card-header>
+        <mat-card-title>Pogoda: {{ loc.city }}, {{ loc.country }}</mat-card-title>
+        <mat-card-subtitle>Współrzędne: {{ loc.latitude }}, {{ loc.longitude }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+        <table mat-table [dataSource]="measurements()" class="measurements-table">
+            <ng-container matColumnDef="date">
+                <th mat-header-cell *matHeaderCellDef>Data</th>
+                <td mat-cell *matCellDef="let m">{{ m.date }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="celsius">
+                <th mat-header-cell *matHeaderCellDef>Temperatura (°C)</th>
+                <td mat-cell *matCellDef="let m">{{ m.celsius }}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+    </mat-card-content>
+
+    <mat-card-actions>
+        <a matButton="filled" routerLink="/">Powrót do listy lokalizacji</a>
+    </mat-card-actions>
+</mat-card>
+} @else {
+<h3 class="city-title">{{ loc.city }}, {{ loc.country }}</h3>
 <p class="coords">Współrzędne: {{ loc.latitude }}, {{ loc.longitude }}</p>
 
-<table class="measurements-table">
-    <thead>
-        <tr>
-            <th>Data</th>
-            <th>Temperatura (°C)</th>
-        </tr>
-    </thead>
-    <tbody>
-        @for (m of measurements(); track m.id) {
-        <tr>
-            <td>{{ m.date }}</td>
-            <td>{{ m.celsius }}</td>
-        </tr>
-        } @empty {
-        <tr>
-            <td colspan="2">Brak pomiarów dla tej lokalizacji.</td>
-        </tr>
-        }
-    </tbody>
-</table>
-} @else {
-<h2>Nie znaleziono lokalizacji o id {{ id() }}</h2>
-}
+<mat-list class="measurements-list">
+    @for (m of measurements(); track m.id) {
+    <mat-list-item>
+        <mat-icon matListItemIcon [class.cold]="m.celsius < 0">thermostat</mat-icon>
+        <span matListItemTitle>{{ m.celsius }} °C</span>
+        <span matListItemLine>{{ m.date }}</span>
+    </mat-list-item>
+    <mat-divider />
+    } @empty {
+    <mat-list-item>Brak pomiarów dla tej lokalizacji.</mat-list-item>
+    }
+</mat-list>
 
-<p class="back"><a routerLink="/">&larr; Powrót do listy lokalizacji</a></p>
+<a matButton="outlined" routerLink="/" class="back-button">
+    <mat-icon>arrow_back</mat-icon>
+    Powrót do listy lokalizacji
+</a>
+}
+} @else {
+<mat-card appearance="outlined" class="details-card">
+    <mat-card-content>
+        <p>Nie znaleziono lokalizacji o id {{ id() }}.</p>
+    </mat-card-content>
+    <mat-card-actions>
+        <a matButton routerLink="/">Powrót do listy lokalizacji</a>
+    </mat-card-actions>
+</mat-card>
+}

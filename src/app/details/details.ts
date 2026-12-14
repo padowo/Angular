@@ -1,12 +1,28 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
+import { MatTableModule } from '@angular/material/table';
+import { MatListModule } from '@angular/material/list';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatDividerModule } from '@angular/material/divider';
 import { MeasurementService } from '../services/measurement';
 import { WeatherLocation } from '../models/weather-location';
 import { Measurement } from '../models/measurement';
 
 @Component({
   selector: 'app-details',
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    MatCardModule,
+    MatTableModule,
+    MatListModule,
+    MatIconModule,
+    MatButtonModule,
+    MatButtonToggleModule,
+    MatDividerModule
+  ],
   templateUrl: './details.html',
   styleUrl: './details.css'
 })
@@ -17,6 +33,9 @@ export class DetailsComponent implements OnInit {
   id = signal<number | null>(null);
   location = signal<WeatherLocation | undefined>(undefined);
   measurements = signal<Measurement[]>([]);
+  variant = signal<'v1' | 'v2'>('v1');
+
+  displayedColumns: string[] = ['date', 'celsius'];
 
   ngOnInit(): void {
     this.subscribeToRouteParams();

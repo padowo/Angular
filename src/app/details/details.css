@@ -1,23 +1,41 @@
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    max-width: 600px;
+    margin-bottom: 16px;
+}
+
+.details-card {
+    max-width: 600px;
+}
+
+.measurements-table {
+    width: 100%;
+}
+
+.city-title {
+    margin-bottom: 0;
+}
+
 .coords {
     color: #555;
 }
 
-.measurements-table {
-    border-collapse: collapse;
-    min-width: 320px;
+.measurements-list {
+    max-width: 600px;
 }
 
-.measurements-table th,
-.measurements-table td {
-    border: 1px solid #ccc;
-    padding: 8px 12px;
-    text-align: left;
+mat-icon[matListItemIcon] {
+    color: #e65100;
 }
 
-.measurements-table th {
-    background: #f2f4f7;
+mat-icon[matListItemIcon].cold {
+    color: #1565c0;
 }
 
-.back {
-    margin-top: 20px;
+.back-button {
+    margin-top: 16px;
 }

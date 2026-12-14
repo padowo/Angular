@@ -1,6 +1,31 @@
-<div class="not-found">
-    <h2>404 – Nie znaleziono strony</h2>
-    <p>Nie można otworzyć adresu: <code>{{ url }}</code></p>
-    <p>Taka ścieżka nie istnieje w aplikacji.</p>
-    <a routerLink="/">&larr; Wróć do listy lokalizacji</a>
+<div class="header-row">
+    <mat-button-toggle-group [value]="variant()" (change)="variant.set($event.value)">
+        <mat-button-toggle value="v1">Wersja 1</mat-button-toggle>
+        <mat-button-toggle value="v2">Wersja 2</mat-button-toggle>
+    </mat-button-toggle-group>
 </div>
+
+@if (variant() === 'v1') {
+<mat-card appearance="outlined" class="error-card">
+    <mat-card-header>
+        <mat-card-title>404 – Nie znaleziono strony</mat-card-title>
+        <mat-card-subtitle>Taka ścieżka nie istnieje w aplikacji.</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+        <p>Nie można otworzyć adresu: <code>{{ url }}</code></p>
+    </mat-card-content>
+    <mat-card-actions>
+        <a matButton="filled" routerLink="/">Wróć do listy lokalizacji</a>
+    </mat-card-actions>
+</mat-card>
+} @else {
+<div class="error-center">
+    <mat-icon class="error-icon">error_outline</mat-icon>
+    <h2>Ups! Nie ma takiej strony</h2>
+    <p>Nie można otworzyć adresu: <code>{{ url }}</code></p>
+    <a matButton="tonal" routerLink="/">
+        <mat-icon>home</mat-icon>
+        Strona główna
+    </a>
+</div>
+}

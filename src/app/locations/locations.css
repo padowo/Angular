@@ -1,15 +1,32 @@
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    max-width: 900px;
+    margin-bottom: 16px;
+}
+
 .locations-table {
-    border-collapse: collapse;
-    min-width: 520px;
+    width: 100%;
+    max-width: 900px;
 }
 
-.locations-table th,
-.locations-table td {
-    border: 1px solid #ccc;
-    padding: 8px 12px;
-    text-align: left;
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 900px;
 }
 
-.locations-table th {
-    background: #f2f4f7;
+.location-card mat-card-content p {
+    margin: 4px 0;
+}
+
+.card-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: #1565c0;
 }

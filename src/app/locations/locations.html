@@ -1,0 +1,30 @@
+<h2>Lista lokalizacji</h2>
+
+<table class="locations-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Miasto</th>
+            <th>Kraj</th>
+            <th>Szerokość</th>
+            <th>Długość</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (location of locations(); track location.id) {
+        <tr>
+            <td>{{ location.id }}</td>
+            <td>{{ location.city }}</td>
+            <td>{{ location.country }}</td>
+            <td>{{ location.latitude }}</td>
+            <td>{{ location.longitude }}</td>
+            <td><a [routerLink]="['/details', location.id]">pokaż pogodę</a></td>
+        </tr>
+        } @empty {
+        <tr>
+            <td colspan="6">Brak lokalizacji.</td>
+        </tr>
+        }
+    </tbody>
+</table>

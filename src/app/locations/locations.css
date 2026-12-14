@@ -1,0 +1,15 @@
+.locations-table {
+    border-collapse: collapse;
+    min-width: 520px;
+}
+
+.locations-table th,
+.locations-table td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.locations-table th {
+    background: #f2f4f7;
+}

@@ -1,9 +1,12 @@
-<h1>{{ title }}</h1>
-<p>Autor: {{ author }}</p>
+<header class="app-header">
+    <a routerLink="/" class="logo">{{ title }}</a>
+    <span class="subtitle">Angular – routing</span>
+</header>
 
-<h2>Komponent Random</h2>
-<app-random [max]="10" />
-<app-random [max]="1000" />
+<main class="app-content">
+    <router-outlet />
+</main>
 
-<h2>Komponent List</h2>
-<app-list />
+<footer class="app-footer">
+    {{ author }}
+</footer>

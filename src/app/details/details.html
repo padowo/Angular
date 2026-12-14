@@ -1,0 +1,29 @@
+@if (location(); as loc) {
+<h2>Pogoda: {{ loc.city }}, {{ loc.country }}</h2>
+<p class="coords">Współrzędne: {{ loc.latitude }}, {{ loc.longitude }}</p>
+
+<table class="measurements-table">
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Temperatura (°C)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (m of measurements(); track m.id) {
+        <tr>
+            <td>{{ m.date }}</td>
+            <td>{{ m.celsius }}</td>
+        </tr>
+        } @empty {
+        <tr>
+            <td colspan="2">Brak pomiarów dla tej lokalizacji.</td>
+        </tr>
+        }
+    </tbody>
+</table>
+} @else {
+<h2>Nie znaleziono lokalizacji o id {{ id() }}</h2>
+}
+
+<p class="back"><a routerLink="/">&larr; Powrót do listy lokalizacji</a></p>

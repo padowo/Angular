@@ -1,0 +1,23 @@
+.coords {
+    color: #555;
+}
+
+.measurements-table {
+    border-collapse: collapse;
+    min-width: 320px;
+}
+
+.measurements-table th,
+.measurements-table td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.measurements-table th {
+    background: #f2f4f7;
+}
+
+.back {
+    margin-top: 20px;
+}

@@ -1,0 +1,31 @@
+.app-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 24px;
+    background: #1e3a5f;
+    color: white;
+}
+
+.logo {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.subtitle {
+    opacity: 0.8;
+}
+
+.app-content {
+    padding: 24px;
+    min-height: 60vh;
+}
+
+.app-footer {
+    padding: 12px 24px;
+    border-top: 1px solid #ddd;
+    color: #666;
+    font-size: 0.9rem;
+}

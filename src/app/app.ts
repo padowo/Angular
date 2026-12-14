@@ -1,14 +1,13 @@
 import { Component } from '@angular/core';
-import { Random } from './random/random';
-import { List } from './list/list';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [Random, List],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  title: string = 'Angular – podstawy';
+  title: string = 'Pogodynka';
   author: string = 'Jakub Sykuła, 53660';
 }
